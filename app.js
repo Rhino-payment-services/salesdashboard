@@ -343,7 +343,7 @@ function renderDynamic() {
   syncDateControl();
 
   document.getElementById("scope-line").textContent = isFullRange()
-    ? "All loaded activity · 1 Jan 2026 to 31 Mar 2026 · " + data.coverage.parsed.toLocaleString("en-UG") + " transactions"
+    ? "All loaded activity · " + prettyDate(data.range.start) + " to " + prettyDate(data.range.end) + " · " + data.coverage.parsed.toLocaleString("en-UG") + " transactions"
     : scope.label + " · " + days.toLocaleString("en-UG") + (days === 1 ? " day" : " days") + (prior ? " · compared with " + prior.label : "");
 
   renderKpis(scope, prior);
@@ -487,7 +487,7 @@ function millions(value) {
 function periodCaption(bucket) {
   if (!bucket) return "";
   const partial = bucket.start < data.range.start || bucket.end > data.range.end;
-  return bucket.label + (partial ? " · only days inside 1 Jan–31 Mar" : "");
+  return bucket.label + (partial ? " · only days inside " + prettyDate(data.range.start) + "–" + prettyDate(data.range.end) : "");
 }
 
 function anchorDate() {
@@ -515,7 +515,7 @@ function renderScorecard() {
   const panels = [
     ["Weekly target", week, PLAN.week, periodCaption(week)],
     ["Monthly target", month, PLAN.month, periodCaption(month)],
-    ["Annual target", year, PLAN.year, "Full-year plan · actual is 1 Jan–31 Mar"]
+    ["Annual target", year, PLAN.year, "Full-year plan · actual is " + prettyDate(data.range.start) + "–" + prettyDate(data.range.end)]
   ];
   document.getElementById("target-scorecard").innerHTML = panels.map(([title, bucket, plan, caption]) => {
     const rows = [
@@ -528,7 +528,7 @@ function renderScorecard() {
     return '<article class="target-panel"><h3>' + title + '</h3><p class="hint">' + caption + '</p><table><thead><tr><th>Line</th><th>Target</th><th>Actual</th><th>Variance</th><th>% Ach</th></tr></thead><tbody>' + rows + "</tbody></table></article>";
   }).join("");
   const note = document.getElementById("save-note");
-  if (note) note.textContent = "Targets are the plan rates from the performance sheet. The weekly panel is the Saturday–Friday week that contains the To date, and the monthly panel is that calendar month. Variance is target minus actual. Annual actual covers 1 January through 31 March only.";
+  if (note) note.textContent = "Targets are the plan rates from the performance sheet. The weekly panel is the Saturday–Friday week that contains the To date, and the monthly panel is that calendar month. Variance is target minus actual. Annual actual covers " + prettyDate(data.range.start) + " through " + prettyDate(data.range.end) + ".";
 }
 
 function exactish(field, value) {

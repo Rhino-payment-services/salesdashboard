@@ -92,7 +92,7 @@
         </div>
       </div>
       <div class="target-grid" id="target-scorecard"></div>
-      <p class="save-note" id="save-note">Annual targets are the full-year plan. The actual column is only 1 January through 31 March.</p>
+      <p class="save-note" id="save-note">Annual targets are the full-year plan. The actual column is the loaded transaction range.</p>
     </section>
 
     <section class="card" id="directory-card">
@@ -121,7 +121,7 @@
         <li><strong>Fee subsidies</strong> are RukaPay fees below zero. That is the company-borne cost in this export. There is no operating-expense ledger in the files.</li>
         <li><strong>Net fee income</strong> is revenue minus fee subsidies.</li>
         <li><strong>Customers</strong> are distinct sender contacts on successful transactions.</li>
-        <li><strong>Weeks</strong> run from Saturday to the Friday of the next week. The first and last weeks are partial because the files cover 1 January through 31 March 2026.</li>
+        <li><strong>Weeks</strong> run from Saturday to the Friday of the next week. The first and last weeks are partial when the loaded transactions do not cover a full week.</li>
         <li><strong>Sales attribution</strong> uses the sales workbook. A transaction counts for a rep only when the sender or receiver name matches a merchant name exactly. Transactions have no merchant code, so unmatched activity stays in the company totals only.</li>
         <li><strong>Field ranking</strong> leaves out test labels, duplicate rows, and the RukaPay company wallet. Those appear under internal activity. BOBPLUS and the other CEO merchants are house accounts.</li>
         <li><strong>Targets</strong> use TPV, Gross Revenue, and Net Revenue from the performance sheet.</li>
@@ -153,7 +153,7 @@
   <script src="data/performance.js?v=6"></script>
   <script src="data/masters.js?v=7"></script>
   <script src="data/ledger.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
   <script src="views.js?v=13"></script>
 </body>
 </html>
