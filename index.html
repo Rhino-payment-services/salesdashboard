@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company performance</title>
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="assets/rukapay-logo.png" alt="RukaPay">
+      <div>
+        <p class="eyebrow">RukaPay</p>
+        <h1>Company performance</h1>
+      </div>
+    </div>
+    <div class="range" id="range-label"></div>
+  </header>
+
+  <nav class="app-nav" id="app-nav" aria-label="Dashboard sections">
+    <button type="button" data-view="company" class="is-active">Overview</button>
+    <button type="button" data-view="sales">Sales Team Performance</button>
+    <button type="button" data-view="compare">Comparisons</button>
+    <button type="button" data-view="merchants">Merchants</button>
+    <button type="button" data-view="assign">Assign</button>
+    <button type="button" data-view="upload">Upload</button>
+  </nav>
+
+  <section class="period-bar" aria-label="Period">
+    <div class="date-pick">
+      <button type="button" id="prev-period" aria-label="Previous period">‹</button>
+      <label>
+        <span>From</span>
+        <input type="date" id="range-from" aria-label="Period start">
+      </label>
+      <label>
+        <span>To</span>
+        <input type="date" id="range-to" aria-label="Period end">
+      </label>
+      <button type="button" id="next-period" aria-label="Next period">›</button>
+    </div>
+    <button type="button" class="text-btn" id="clear-selection">Full range</button>
+    <p class="hint" id="period-note"></p>
+  </section>
+
+  <main id="company-view">
+    <section class="toolbar">
+      <div class="segment" id="grain" role="tablist" aria-label="Time grain">
+        <button type="button" data-grain="day" role="tab">Day</button>
+        <button type="button" data-grain="week" role="tab">Week</button>
+        <button type="button" data-grain="month" role="tab" class="is-active">Month</button>
+        <button type="button" data-grain="year" role="tab">Year</button>
+      </div>
+      <div class="metric-picks" id="metrics" aria-label="Chart measure">
+        <button type="button" data-metric="volume" class="is-active">TPV</button>
+        <button type="button" data-metric="gross">Gross Revenue</button>
+        <button type="button" data-metric="revenue">Net Revenue</button>
+        <button type="button" data-metric="orders">Orders</button>
+        <button type="button" data-metric="customers">Customers</button>
+      </div>
+    </section>
+
+    <p class="scope" id="scope-line"></p>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-head">
+          <h2 id="chart-title">Trend</h2>
+          <p id="chart-note"></p>
+        </div>
+        <div class="chart-scroll" id="chart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Where customer fees went</h2>
+          <p>Successful transactions only. Telecom and partner amounts are their share of the fee, not overhead.</p>
+        </div>
+        <div id="fee-split"></div>
+      </article>
+    </section>
+
+    <section class="grid-3" id="breakdowns"></section>
+
+    <section class="card">
+      <div class="card-head row-head">
+        <div>
+          <h2>Sales performance against target</h2>
+          <p id="target-note">Targets come from the performance sheet. TPV is successful transaction amount. Gross Revenue is the total fee. Net Revenue is the RukaPay fee. The weekly panel follows the Saturday–Friday week that contains the To date.</p>
+        </div>
+      </div>
+      <div class="target-grid" id="target-scorecard"></div>
+      <p class="save-note" id="save-note">Annual targets are the full-year plan. The actual column is only 1 January through 31 March.</p>
+    </section>
+
+    <section class="card" id="directory-card">
+      <div class="card-head">
+        <h2>Merchants and partners directory</h2>
+        <p id="directory-note"></p>
+      </div>
+      <div class="directory" id="directory"></div>
+    </section>
+
+    <section class="card quiet" id="internal-card">
+      <div class="card-head">
+        <h2>Internal and test labels</h2>
+        <p>These assignments are kept out of the field ranking. The largest is the Rukapay sender, which is company wallet activity rather than a sales book.</p>
+      </div>
+      <div id="internal"></div>
+    </section>
+
+    <section class="notes">
+      <h2>How the figures are calculated</h2>
+      <ul>
+        <li><strong>TPV</strong> is the successful transaction amount, in UGX.</li>
+        <li><strong>Orders</strong> are successful transactions. Attempts include failed, pending, processing, and reversed rows.</li>
+        <li><strong>Gross Revenue</strong> is the total fee on successful transactions.</li>
+        <li><strong>Net Revenue</strong> is the RukaPay fee on successful transactions when that fee is above zero.</li>
+        <li><strong>Fee subsidies</strong> are RukaPay fees below zero. That is the company-borne cost in this export. There is no operating-expense ledger in the files.</li>
+        <li><strong>Net fee income</strong> is revenue minus fee subsidies.</li>
+        <li><strong>Customers</strong> are distinct sender contacts on successful transactions.</li>
+        <li><strong>Weeks</strong> run from Saturday to the Friday of the next week. The first and last weeks are partial because the files cover 1 January through 31 March 2026.</li>
+        <li><strong>Sales attribution</strong> uses the sales workbook. A transaction counts for a rep only when the sender or receiver name matches a merchant name exactly. Transactions have no merchant code, so unmatched activity stays in the company totals only.</li>
+        <li><strong>Field ranking</strong> leaves out test labels, duplicate rows, and the RukaPay company wallet. Those appear under internal activity. BOBPLUS and the other CEO merchants are house accounts.</li>
+        <li><strong>Targets</strong> use TPV, Gross Revenue, and Net Revenue from the performance sheet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <main id="sales-view" class="view" hidden></main>
+  <main id="compare-view" class="view" hidden></main>
+  <main id="merchants-view" class="view" hidden></main>
+  <main id="assign-view" class="view" hidden></main>
+  <main id="upload-view" class="view" hidden></main>
+
+  <div id="confirm-modal" class="modal" hidden>
+    <form class="modal-card" id="confirm-form">
+      <h2 id="confirm-title">Confirm</h2>
+      <p id="confirm-body"></p>
+      <label id="reason-wrap">Reason
+        <textarea id="confirm-reason" rows="3" placeholder="Why is this merchant being deactivated?"></textarea>
+      </label>
+      <p class="hint" id="confirm-error"></p>
+      <div class="modal-actions">
+        <button type="button" class="text-btn" id="confirm-cancel">Cancel</button>
+        <button type="submit" id="confirm-ok">Confirm</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="data/performance.js?v=6"></script>
+  <script src="data/masters.js?v=7"></script>
+  <script src="data/ledger.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="views.js?v=13"></script>
+</body>
+</html>
