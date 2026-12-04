@@ -1180,7 +1180,13 @@ async function workbookSheets(buffer) {
       let path = target.replace(/^\//, "");
       if (path.indexOf("xl/") !== 0) path = "xl/" + path.replace(/^\.\.\//, "");
       const entry = read.entries.find((item) => item.name === path);
-      if (entry && entry.compSize > 20000000) {
+
+
+
+
+
+
+      if (entry && entry.compSize > 26214400) {
         sheets.push({ name: name, tooBig: true });
         continue;
       }
